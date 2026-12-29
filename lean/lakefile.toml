@@ -1,0 +1,13 @@
+name = "FiniteHermiteGabor"
+version = "1.0.0"
+defaultTargets = ["FiniteHermiteGabor"]
+
+[[require]]
+name = "BalianLowLean"
+git = "https://github.com/JosiahPark/balian-low-palomar"
+rev = "c89bc3c62cc67e590500236703ad9074b38275ea"
+
+[[lean_lib]]
+name = "FiniteHermiteGabor"
+globs = ["FiniteHermiteGabor", "FiniteHermiteGabor.+"]
+leanOptions = { autoImplicit = false }

@@ -1,0 +1,52 @@
+cff-version: 1.2.0
+message: "Please cite this work when using the manuscript, the Lean 4 proof or the verification program."
+title: "The finite Hermite window does not minimize the finite Balian–Low energy in odd dimension d ≥ 5"
+type: software
+version: "1.0.0"
+date-released: "2026-12-29"
+repository-code: "https://github.com/karma012382/finite-hermite-gabor-noncritical-lean4"
+license: MIT
+authors:
+  - given-names: Kangsu
+    family-names: Kim
+    affiliation: "KΛRMA Research"
+    orcid: "https://orcid.org/0009-0003-3133-8151"
+    email: KARMA082@proton.me
+keywords:
+  - finite Balian-Low theorem
+  - Gabor systems
+  - finite Zak transform
+  - finite Hermite functions
+  - Lean 4
+  - Mathlib
+abstract: "Conjecture V.2 of Lammers and Stampe, in the form quoted by Park (arXiv:2612.12331, p. 2), has two clauses for odd d: the nonvanishing clause is true for every odd d, and the minimality clause is true for d = 1 and d = 3 and false for every odd d ≥ 5. For every odd d ≥ 5 the finite Hermite window f_d is not even a critical point of the difference energy E_N, N = d^2, on the set of admissible windows, and its scaled energy A_d = d^2 E_N exceeds the minimum a_d by at least 1/25. The phases of the finite Zak transform of the finite Hermite function differ from those of the Gaussian Zak transform by at most 0.3968/d^2. As d tends to infinity through the odd integers, lim inf (A_d(f_d) − a_d) ≥ 0.0629198067247. Formalized in Lean 4 with Mathlib on top of the public library BLTAudit of Park (CC0 1.0, fixed commit): for all sufficiently large odd d the window f_d is not a critical point and not a local minimum, the gap is at least 0.0629198067247, and the minimality clause for all odd d is false. The explicit range d ≥ 5, the constant 0.3968 and the case d = 3 are proved by hand, with constants recomputed by an exact integer program; they are not formalized. Open: an upper bound for the gap, the existence of its limit, and a formal proof with the explicit range d ≥ 5. AI-Assistance Disclosure: Large language models (Claude Opus, Gemini, and GPT/Codex) were used in proof search, exact-integer verification, Lean 4 formalization, and drafting. I directed the research, set the verification standards, reviewed all results, and take full responsibility for the content."
+references:
+  - type: article
+    title: "Relative asymptotic optimality of finite Hermite Gabor windows"
+    authors:
+      - given-names: Josiah
+        family-names: Park
+    year: 2026
+    identifiers:
+      - type: other
+        value: "arXiv:2612.12331"
+        description: "arXiv preprint"
+  - type: software
+    title: "balian-low-palomar"
+    authors:
+      - given-names: Josiah
+        family-names: Park
+    year: 2026
+    repository-code: "https://github.com/JosiahPark/balian-low-palomar"
+    commit: "c89bc3c62cc67e590500236703ad9074b38275ea"
+    license: CC0-1.0
+  - type: conference-paper
+    title: "The finite Balian-Low conjecture"
+    authors:
+      - given-names: Mark
+        family-names: Lammers
+      - given-names: Simon
+        family-names: Stampe
+    year: 2015
+    doi: "10.1109/SAMPTA.2015.7148867"
+    collection-title: "2015 International Conference on Sampling Theory and Applications (SampTA)"

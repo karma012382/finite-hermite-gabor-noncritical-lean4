@@ -1,0 +1,65 @@
+{
+  "title": "The finite Hermite window does not minimize the finite Balian–Low energy in odd dimension d ≥ 5",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "publication_date": "2026-12-29",
+  "description": "<p><strong>Conjecture V.2 of Lammers and Stampe, in the form quoted by Park (arXiv:2612.12331, p. 2), has two clauses for odd d: the nonvanishing clause is true for every odd d, and the minimality clause is true for d = 1 and d = 3 and false for every odd d ≥ 5.</strong></p><p>For every odd d ≥ 5 the finite Hermite window f_d is not even a critical point of the difference energy E_N, N = d^2, on the set of admissible windows, and its scaled energy A_d = d^2 E_N exceeds the minimum a_d by at least 1/25. The phases of the finite Zak transform of the finite Hermite function differ from those of the Gaussian Zak transform by at most 0.3968/d^2. As d tends to infinity through the odd integers, lim inf (A_d(f_d) − a_d) ≥ 0.0629198067247.</p><p>Formalized in Lean 4 with Mathlib on top of the public library BLTAudit of Park (CC0 1.0, fixed commit): for all sufficiently large odd d the window f_d is not a critical point and not a local minimum, the gap is at least 0.0629198067247, and the minimality clause for all odd d is false. The explicit range d ≥ 5, the constant 0.3968 and the case d = 3 are proved by hand, with constants recomputed by an exact integer program; they are not formalized.</p><p>Open: an upper bound for the gap, the existence of its limit, and a formal proof with the explicit range d ≥ 5.</p><p>The archive contains the manuscript (PDF and LaTeX source), the Lean 4.36.0 source with pinned dependencies, and a Python program that recomputes the constants of the written proofs in exact integer and interval arithmetic, including the energy of the explicit change of phases at 147456 points.</p><p>Version 1.0.0, 2026-12-29 · Repository: https://github.com/karma012382/finite-hermite-gabor-noncritical-lean4</p><p>Research contact · KARMA082@proton.me · ORCID 0009-0003-3133-8151</p><p>This work is licensed under the MIT License.</p><p><strong>AI-Assistance Disclosure</strong></p><p>Large language models (Claude Opus, Gemini, and GPT/Codex) were used in proof search, exact-integer verification, Lean 4 formalization, and drafting. I directed the research, set the verification standards, reviewed all results, and take full responsibility for the content.</p>",
+  "license": "mit",
+  "creators": [
+    {
+      "name": "Kim, Kangsu",
+      "affiliation": "KΛRMA Research",
+      "orcid": "0009-0003-3133-8151"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Kim, Kangsu",
+      "affiliation": "KΛRMA Research",
+      "orcid": "0009-0003-3133-8151",
+      "type": "ContactPerson"
+    }
+  ],
+  "notes": "Kangsu Kim · KARMA082@proton.me",
+  "keywords": [
+    "finite Balian-Low theorem",
+    "Gabor systems",
+    "finite Zak transform",
+    "finite Hermite functions",
+    "Lean 4",
+    "Mathlib",
+    "exact verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "arXiv:2612.12331",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1109/SAMPTA.2015.7148867",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/s00208-018-1719-3",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/JosiahPark/balian-low-palomar",
+      "relation": "requires",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/karma012382/finite-hermite-gabor-noncritical-lean4",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/karma012382/finite-hermite-gabor-noncritical-lean4/releases/tag/v1.0.0",
+      "relation": "isIdenticalTo",
+      "scheme": "url"
+    }
+  ]
+}

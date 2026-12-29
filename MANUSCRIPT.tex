@@ -1,0 +1,656 @@
+\documentclass[11pt]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{array}
+\usepackage{needspace}
+\usepackage{url}
+\urlstyle{tt}
+\usepackage[unicode,hidelinks,bookmarks=false]{hyperref}
+\hypersetup{pdftitle={The finite Hermite window does not minimize the finite Balian–Low energy in odd dimension d ≥ 5},
+ pdfauthor={Kangsu Kim}}
+\let\url\nolinkurl
+\emergencystretch=3em
+\newcommand{\karma}{\textsf{K}$\mathsf{\Lambda}$\textsf{RMA}}
+\makeatletter
+\def\ps@karma{\let\@mkboth\@gobbletwo\let\@oddhead\@empty\let\@evenhead\@empty
+ \def\@oddfoot{\hfil\small\karma\ \textsf{\textperiodcentered\ \thepage}\hfil}\let\@evenfoot\@oddfoot}
+\let\ps@plain\ps@karma
+\makeatother
+\pagestyle{karma}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{theoremC}{Theorem C}
+\newtheorem*{theoremD}{Theorem D}
+\numberwithin{equation}{section}
+\numberwithin{table}{section}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\bigabs}[1]{\bigl\lvert #1\bigr\rvert}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\dash}{-{}-}
+
+\title{The finite Hermite window does not minimize the\\ finite Balian--Low energy in odd dimension $d\ge 5$}
+\author{Kangsu Kim\\ \karma\ Research\\ ORCID 0009-0003-3133-8151\\ \texttt{KARMA082@proton.me}}
+\date{2026-12-29}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Conjecture V.2 of Lammers and Stampe, in the form quoted by Park (arXiv:2612.12331, p.~2), states that for every
+odd $d$ the finite Zak transform of the finite Hermite function $g_{0,d}$ has no zero and that the window $f_d$
+built from its phases minimizes the difference energy $E_N$, $N=d^2$, among admissible windows; we prove that the
+nonvanishing statement is true for every odd $d$, and that the minimality statement is true for $d=1$ and $d=3$
+and false for every odd $d\ge 5$.
+For every odd $d\ge5$ the window $f_d$ is not even a critical point of $E_N$ on the set of admissible windows, and
+its scaled energy $A_d=d^2E_N$ exceeds the minimum $a_d$ by at least $1/25$. The phases of the Zak transform of
+$g_{0,d}$ differ from those of the Gaussian Zak transform by at most $0.3968/d^2$. An explicit rational change of
+the phases at $147456$ points gives $\liminf(A_d(f_d)-a_d)\ge 0.0629198067247$ as $d\to\infty$ through the odd
+integers. This does not contradict the theorem of Park that $A_d(f_d)/a_d\to1$, since $a_d$ grows like
+$2\pi\log d$. The statements for all sufficiently large odd $d$, namely that $f_d$ is not critical and not a local
+minimum, the bound $0.0629198067247$ for the gap, and the failure of the minimality statement, are proved in
+Lean~4 on top of Park's public Lean library. The statements with the explicit range $d\ge5$ are proved by
+hand, with constants checked by an exact integer program.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The problem}
+Let $d\ge1$, $N=d^2$, and let indices of vectors in $\CC^N$ be taken modulo $N$. Put $(Df)(j)=f(j)-f(j+1)$ and
+$(Ff)(k)=N^{-1/2}\sum_j e^{2\pi ijk/N}f(j)$. The \emph{difference energy} of $f\in\CC^N$ is
+\begin{equation}\label{eq:EN}
+\begin{aligned}
+ E_N(f)&=\norm{Df}^2+\norm{DFf}^2=\langle f,G_Nf\rangle,\\
+ (G_Nf)(j)&=\Bigl(4-2\cos\frac{2\pi j}{N}\Bigr)f(j)-f(j-1)-f(j+1).
+\end{aligned}
+\end{equation}
+A vector $f$ is an \emph{admissible window} if its $d^2$ translates and modulates by multiples of $d$ form an
+orthonormal basis of $\CC^N$. This is the case if and only if all entries of the finite Zak transform
+\[
+ (Z_Nf)(q,r)=d^{-1/2}\sum_{b=0}^{d-1}e^{2\pi iqb/d}f(bd+r),\qquad 0\le q,r<d,
+\]
+have modulus $1/d$. We write
+\[
+ A_d(f)=d^2E_N(f),\qquad a_d=\min\{A_d(f): f\text{ admissible}\}.
+\]
+By the Perron--Frobenius theorem the lowest eigenvalue of $G_N$ is simple and has a unique positive unit
+eigenvector $g_{0,d}$, the \emph{finite Hermite function} of order $0$. If $Z_Ng_{0,d}$ has no zero entry, the
+\emph{finite Hermite window} $f_d$ is the admissible window with
+\begin{equation}\label{eq:fd}
+ (Z_Nf_d)(q,r)=\frac{(Z_Ng_{0,d})(q,r)}{d\,\abs{(Z_Ng_{0,d})(q,r)}}.
+\end{equation}
+These are the definitions and normalizations of Park~\cite{P}, (1.1)--(1.5).
+
+Lammers and Stampe~\cite{LS} conjectured a finite form of the Balian--Low theorem. We quote their Conjecture~V.2
+from Park~\cite[p.~2]{P}: \emph{``The conjecture of Lammers and Stampe [6, Conjecture~V.2] asserts that for odd
+$d$ the entries of $Z_Ng_{0,d}$ are nonzero and that $f_d$ minimizes $E_N$ among admissible windows.''} (Their paper is reference [6] in \cite{P} and \cite{LS} here.) We use Conjecture~V.2 in the form quoted by \cite[p.~2]{P}; all statements below refer to this form.
+
+\subsection{Results}
+
+\begin{theorem}[Verdict on Conjecture V.2]\label{thm:verdict}
+Let $d$ be odd.
+\begin{enumerate}
+\item[(i)] No entry of $Z_Ng_{0,d}$ is zero.
+\item[(ii)] The window $f_d$ minimizes $E_N$ among admissible windows if $d=1$ or $d=3$, and it does not if
+$d\ge5$. For $d=3$ the minimizer is unique up to a constant phase factor.
+\end{enumerate}
+\end{theorem}
+
+For $d\ge5$ we prove more. A unit array is a function on the pairs $(q,r)$ with values of modulus one. Admissible
+windows correspond to unit arrays through $f\mapsto d\,Z_Nf$, so the set of admissible windows is a torus of
+dimension $d^2$ and $A_d$ is a smooth function on it.
+
+\begin{theoremA}
+For every odd $d\ge5$ the window $f_d$ is not a critical point of $A_d$ on the set of admissible windows. If one
+turns the single entry of $Z_Nf_d$ at $(q,r)=(\frac{d-1}2,\frac{d+3}2)$ by the phase factor $e^{i\theta}$, then the
+derivative of $A_d$ at $\theta=0$ is at most $-\frac14$. In particular $f_d$ is not a local minimum.
+\end{theoremA}
+
+\begin{theoremB}
+For every odd $d\ge5$ no entry of $Z_Ng_{0,d}$ is zero, and the phase of $(Z_Ng_{0,d})(q,r)$ differs from the
+phase of the Gaussian Zak transform $\sum_{k\in\ZZ}e^{-\pi(r/d-k)^2}e^{-2\pi iqk/d}$ by at most $0.3968/d^2$, as
+unit complex numbers, for all $q,r$.
+\end{theoremB}
+
+\begin{theoremC}
+For every odd $d\ge5$,
+\[
+ A_d(f_d)-a_d\ge\frac1{25},\qquad\text{that is,}\qquad E_N(f_d)\ge\min_{f\ \text{admissible}}E_N(f)+\frac1{25\,d^2}.
+\]
+\end{theoremC}
+
+\begin{theoremD}
+As $d\to\infty$ through the odd integers, $\displaystyle\liminf\,(A_d(f_d)-a_d)\ge0.0629198067247$.
+\end{theoremD}
+
+Theorem~\ref{thm:verdict} follows from Theorems B and C and Proposition~\ref{prop:three}.
+
+\subsection{Relation to the work of Park}
+Park~\cite{P} proves that $f_d$ is well defined for every sufficiently large odd $d$, that
+$A_d(f_d)=2\pi\log d+O(1)$, and that $2\pi\log d-7\pi\log\log d-C\le a_d\le2\pi\log d+C$. Hence $A_d(f_d)/a_d\to1$.
+The paper states: ``The result does not assert exact or local optimality in a fixed dimension'' (p.~1), and
+``No explicit starting dimension is supplied'' (p.~2). It also points out that a fixed positive improvement
+in $A_d$ is compatible with a quotient tending to one. Table~\ref{tab:park} compares the statements. There is
+no conflict: we show that such an improvement exists for every odd $d\ge5$.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{5.5cm}>{\raggedright\arraybackslash}p{6.6cm}@{}}
+\hline
+ & Park~\cite{P} & this paper\\ \hline
+zeros of $Z_Ng_{0,d}$ & none for all sufficiently large odd $d$, threshold not given & none for every odd $d$\\
+$A_d(f_d)/a_d$ & tends to $1$ & not used\\
+$A_d(f_d)-a_d$, above & at most $7\pi\log\log d+O(1)$ & no statement\\
+$A_d(f_d)-a_d$, below & no statement & at least $1/25$ for every odd $d\ge5$; lower limit at least $0.0629198067247$\\
+exact or local optimality of $f_d$ & not asserted & true for $d=1,3$; false for every odd $d\ge5$\\
+phases of $Z_Ng_{0,d}$ & approximation with unspecified constants & distance at most $0.3968/d^2$ to the Gaussian phases for $d\ge5$\\
+Lean~4 & public library \cite{PL1,PL2} proving Theorem~1.1 of \cite{P} & Theorem~\ref{thm:lean} for large odd $d$, using \cite{PL1}\\ \hline
+\end{tabular}
+\caption{Comparison with Park's results.}\label{tab:park}
+\end{table}
+
+Nitzan and Olsen~\cite{NO} proved that the minimal scaled energy has the order of magnitude $\log d$.
+The repository of Zhang and Cui~\cite{ZC} (December 2026) cites Theorems 1.1 and 4.1 of \cite{P} and adapts the winding argument to
+a different problem: probe states for lattices of phase-space displacements on the real line whose cell area is slightly
+above the critical area. It contains no statement about the windows $f_d$ for finite odd $d$ or about
+Conjecture V.2.
+
+\subsection{Method}
+In Zak coordinates $A_d$ is the energy of a discrete vortex on a twisted $d\times d$ torus. We compare
+$Z_Ng_{0,d}$ with the Zak transform of a Gaussian with an explicit second-order correction. Near its zero the
+Gaussian Zak transform has, in a symmetric gauge, the phase $z/\abs z$ up to a relative error of order
+$\abs z^4$. The zero lies in the middle of a cell of the grid because $d$ is odd. For large $d$ the array of $f_d$
+is therefore close, near the centre, to the lattice vortex $z/\abs z$ at the half-integral points. The lattice
+vortex is not balanced: the torque at $\frac32+\frac i2$ is
+\begin{equation}\label{eq:tau}
+ \tau_*=\frac2{\sqrt5}-\frac35-\frac1{\sqrt{65}}=0.170392456\ldots
+\end{equation}
+This gives Theorem A for large $d$; explicit error bounds give it for $d\ge21$, and the eight remaining
+dimensions $5,7,\dots,19$ are computed with rigorous enclosures. Theorems C and D use explicit better windows.
+
+\section{Zak coordinates and symmetries}\label{sec:zak}
+
+Throughout, $h=1/d$ and $T=h^2=1/N$. For an admissible window $f$ let $X(m,n)=d\,(Z_Nf)(-n,m)$ for $0\le m,n<d$,
+where the first index of $Z_Nf$ is taken modulo $d$, and extend $X$ to $\ZZ^2$ by
+\begin{equation}\label{eq:quasi}
+ X(m+d,n)=e^{2\pi in/d}X(m,n),\qquad X(m,n+d)=X(m,n).
+\end{equation}
+By \cite[(2.3)]{P},
+\begin{equation}\label{eq:energy}
+ A_d(f)=\sum_{m,n\bmod d}\Bigl(\abs{X(m+1,n)-X(m,n)}^2+\abs{X(m,n+1)-e^{2\pi im/N}X(m,n)}^2\Bigr),
+\end{equation}
+and every unit array on $\{0,\dots,d-1\}^2$ arises from exactly one admissible window. We write $A_d(X)$ for the
+right side. For $u\in\CC^N$ put
+\begin{equation}\label{eq:Zd}
+ (Z_du)(m,n)=\sum_{r=0}^{d-1}u(m-dr)\,e^{2\pi irn/d}.
+\end{equation}
+Then the array $W$ of $f_d$ is the phase of $Z_dg$, where here and below $g=g_{0,d}$.
+
+\paragraph{Torque.} Every point $x=(m,n)$ has four neighbours $x'$, and the terms of \eqref{eq:energy} that
+contain $X(x)$ have the form $2-2\Re(\overline{X(x)}\,c\,X(x'))$ with $\abs c=1$. Let
+$\tau_X(x)=\sum_{x'}\Im(\overline{X(x)}\,c\,X(x'))$. If $X(x)$ is replaced by $e^{i\theta}X(x)$, the derivative of
+the energy at $\theta=0$ is $-2\tau_X(x)$.
+
+\paragraph{Symmetric gauge.} Let $d$ be odd. For odd integers $P,Q$ with $\abs P,\abs Q\le d$ let
+$m=(d+P)/2$, $n=(d+Q)/2$, and
+\begin{equation}\label{eq:gauge}
+ z=s+it=\frac h2(P+iQ),\qquad \widetilde X(P,Q)=-e^{-\pi it(1+s)}X(m,n).
+\end{equation}
+Then $m/d=\frac12+s$ and $n/d=\frac12+t$, and a direct computation gives
+\begin{align}
+ \abs{X(m+1,n)-X(m,n)}&=\bigabs{e^{\pi iTQ/2}\,\widetilde X(P+2,Q)-\widetilde X(P,Q)},\label{eq:hor}\\
+ \abs{X(m,n+1)-e^{2\pi im/N}X(m,n)}&=\bigabs{e^{-\pi iTP/2}\,\widetilde X(P,Q+2)-\widetilde X(P,Q)}.\label{eq:ver}
+\end{align}
+No term of order $h$ is left in the exponents.
+
+\paragraph{Symmetries.} The matrices $F$ and $G_N$ commute, and $Fg=g$, because $Fg$ is a multiple of $g$ and
+$(Fg)(0)=N^{-1/2}\sum_jg(j)>0$. Since $g$ is real and $Fg=g$,
+\[
+ (Z_dg)(m,-n)=\overline{(Z_dg)(m,n)},\qquad (Z_dg)(m,n)=e^{2\pi imn/N}(Z_dg)(n,-m).
+\]
+The corresponding maps of unit arrays come from $f\mapsto\overline f$ and $f\mapsto Ff$ and preserve
+$A_d$. Hence $W$ is invariant under four reflections, whose fixed points modulo $d$ are the points with $n=0$,
+$m=0$, $m=n$ and $m=-n$. A reflection changes the sign of the torque, so
+\begin{equation}\label{eq:axes}
+ \tau_W(m,n)=0\quad\text{if one of } m,\ n,\ m-n,\ m+n \text{ is divisible by } d.
+\end{equation}
+
+\needspace{22\baselineskip}
+\section{The Gaussian Zak transform}\label{sec:gauss}
+
+Let $\varphi(x)=e^{-\pi x^2}$ and $F_0(x,y)=\sum_{r\in\ZZ}\varphi(x-r)e^{2\pi iry}$. Let $U(m,n)$ be the phase of
+$F_0(m/d,n/d)$.
+
+\begin{lemma}\label{lem:S}
+With $x=\frac12+s$, $y=\frac12+t$, $z=s+it$,
+\begin{equation}\label{eq:F0}
+\begin{aligned}
+ F_0(x,y)&=-2c\,e^{\pi it(1+s)}e^{-\pi\abs z^2/2}S(z),\\
+ c\,S(z)&=e^{-\pi z^2/2}\sum_{j\ge0}(-1)^je^{-\pi(j+1/2)^2}\sinh((2j+1)\pi z),
+\end{aligned}
+\end{equation}
+where $c>0$ is chosen so that $S'(0)=1$. The entire function $S$ is odd, has real Taylor coefficients, and
+satisfies $S(iz)=iS(z)$. Hence $S(z)=z\,\Delta(z^4)$ with $\Delta(w)=\sum_{k\ge0}a_kw^k$ and $a_0=1$.
+\end{lemma}
+\begin{proof}
+In $F_0$ combine the terms $r=j+1$ and $r=-j$, $j\ge0$. They contribute
+\[
+ -(-1)^je^{\pi it}e^{-\pi s^2}e^{-\pi(j+1/2)^2}\,2\sinh((2j+1)\pi z),\qquad
+ -\pi s^2=\pi ist-\tfrac\pi2\abs z^2-\tfrac\pi2z^2 .
+\]
+This is \eqref{eq:F0}. The Poisson summation formula gives
+$F_0(x,y)=e^{2\pi ixy}\sum_r\varphi(y-r)e^{-2\pi irx}$, and the substitution $r\mapsto1-r$ gives
+$F_0(1-y,x)=e^{2\pi ix}\sum_r\varphi(y-r)e^{-2\pi irx}$. So $F_0(1-y,x)=e^{2\pi ix(1-y)}F_0(x,y)$. The map
+$(x,y)\mapsto(1-y,x)$ is $z\mapsto iz$, and inserting \eqref{eq:F0} on both sides gives $S(iz)=iS(z)$.
+\end{proof}
+
+\begin{lemma}\label{lem:K}
+Let $q(x)=\frac{\pi^3x^4}6-\frac{\pi^2x^2}4+\frac\pi{32}$. Whenever $F_0(x,y)\ne0$ we have
+$\sum_{r}(q\varphi)(x-r)e^{2\pi iry}=K\,F_0(x,y)$, where
+\begin{equation}\label{eq:K}
+ K=\frac{(\pi\overline z-\partial_z)^4S(z)}{96\pi\,S(z)}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $(\mathcal Af)(x)=-f'(x)+2\pi xf(x)$. The Hermite polynomial $H_4(u)=16u^4-48u^2+12$ gives
+$\mathcal A^4\varphi=(2\pi)^2H_4(\sqrt{2\pi}\,x)\varphi=1536\pi\,q\,\varphi$. Under the map
+$f\mapsto\sum_rf(x-r)e^{2\pi iry}$ the operator $\mathcal A$ becomes $-\partial_x+2\pi x+i\partial_y$. Conjugation
+with the factor $e^{\pi it(1+s)-\pi\abs z^2/2}$ turns this operator into $2(\pi\overline z-\partial_z)$.
+\end{proof}
+
+\begin{lemma}\label{lem:num}
+Let $\abs s,\abs t\le\frac12$. Then $\abs{\Im K}\le0.10$ and $\abs K\le0.50$. If $d\ge21$ is odd, then
+$\abs{F_0(m/d,n/d)}\ge2.01\,h$ for all integers $m,n$. Moreover $a_1\in(-0.78781,-0.78780)$,
+$\abs{a_k}\le10^8/16^k$ for all $k$, and
+$\sum_{k\ge2}\abs{a_k}u^{2k}\le10^{-3}u^2$ for $0\le u\le\frac{13}{2\cdot441}$.
+\end{lemma}
+\begin{proof}
+On $\abs z=2$ we have $\abs{cS(z)}\le e^{2\pi}\sum_je^{-\pi(j+1/2)^2+4\pi(j+1/2)}=e^{6\pi}\sum_je^{-\pi(j-3/2)^2}<e^{6\pi}$ and
+$c>1$. Cauchy's estimate for $S(z)/z$ gives $\abs{a_k}\le\frac12e^{6\pi}/16^k<10^8/16^k$. The numbers $c$ and
+$a_0,\dots,a_{12}$ are computed from \eqref{eq:F0} with interval arithmetic.
+
+Put $u=\abs z^2\le\frac12$ and $\vartheta=\arg z$. With $\ell=4k+1$ and $(\ell)_j=\ell(\ell-1)\cdots(\ell-j+1)$,
+\[
+ 96\pi K\,\Delta(z^4)=u(\pi^4u-4\pi^3)e^{-4i\vartheta}+\sum_{k\ge1}a_k\beta_k(u)u^{2k-2}e^{4i(k-1)\vartheta},\quad
+ \beta_k(u)=\sum_{j=0}^4(-1)^j\binom4j(\ell)_j(\pi u)^{4-j}.
+\]
+Write this sum as $\sum_pn_pe^{4ip\vartheta}$ and $\Delta(z^4)=\sum_k\delta_ke^{4ik\vartheta}$ with real $n_p,\delta_k$
+depending on $u$. Then $96\pi\abs\Delta^2\,\Im K=\sum_{p,k}n_p\delta_k\sin4(p-k)\vartheta$. We collect the
+coefficients of $\sin4\vartheta,\sin8\vartheta,\dots$, bound the sines by $1$, and use
+$\abs\Delta\ge1-\sum_{k\ge1}\abs{\delta_k}$. The interval $0\le u\le\frac12$ is divided into $64$ cells. Terms with
+$k\ge13$ are bounded by $\abs{a_k}\le10^8/16^k$ and $\abs{\beta_k}\le(4k+3)^4$. This gives the bounds for $K$.
+
+By \eqref{eq:F0}, $\abs{F_0}=2c\abs z e^{-\pi u/2}\abs{\Delta(z^4)}$, and $\abs{F_0}$ has period $1$ in $x$ and $y$.
+Since $d$ is odd, the grid points are $z=\frac h2(P+iQ)$ with $P,Q$ odd. For $\abs P=\abs Q=1$ we have
+$\abs z=h/\sqrt2$ and $u=T/2$, which gives $\abs{F_0}\ge2.0107\,h$. For all other points
+$\abs z\ge h\sqrt{5/2}$. Here $\abs\Delta\ge1-\abs{a_1}u^2\cos4\vartheta-\sum_{k\ge2}\abs{\delta_k}$, since $a_1<0$.
+If $u\ge\frac14$, then $s^2t^2\ge\frac14(u-\frac14)$ because $(\frac14-s^2)(\frac14-t^2)\ge0$, and so
+$u^2\cos4\vartheta=u^2-8s^2t^2\le u^2-2u+\frac12$. With this estimate the same $64$ cells give
+$\abs{F_0}\ge2.40\,h$.
+\end{proof}
+
+\section{Theorem B for \texorpdfstring{$d\ge21$}{d >= 21}}\label{sec:B}
+
+In this section $d\ge21$ is odd. We use the variable $y=2\sqrt\pi\,x$, so that $\varphi=e^{-y^2/4}$, and
+$b=\sqrt\pi\,h$. For a function $f$ on $\RR$ let $(\mathcal Sf)(j)=\sum_{k\in\ZZ}f(j/d+kd)$, a vector in $\CC^N$. By
+\eqref{eq:Zd}, $(Z_d\mathcal Sf)(m,n)=\sum_{r\in\ZZ}f(\frac md-r)e^{2\pi irn/d}$. Poisson summation gives
+$F\mathcal Sf=\mathcal S\widehat f$ with $\widehat f(\xi)=\int f(x)e^{2\pi ix\xi}\,dx$.
+
+\needspace{16\baselineskip}
+\begin{lemma}\label{lem:gap}
+Every vector $v\perp g$ with $Fv=v$ satisfies $\langle v,G_Nv\rangle\ge4\sin^2(\pi/d)\norm v^2$.
+\end{lemma}
+\begin{proof}
+Since $F^2$ is $v(j)\mapsto v(-j)$, the space of even vectors is the sum of the eigenspaces $F=1$ and $F=-1$. We
+claim that $G_N$ has at most two eigenvalues below $4\sin^2(\pi/d)$ on even vectors, counted with multiplicity.
+We have $G_N=L_0+V$ with $L_0=D^*D\ge0$ and $V(j)=4\sin^2(\pi j/N)$. If we drop from
+$\langle v,L_0v\rangle$ the two terms that connect $\{\abs j\le d-1\}$ with its complement, the form decreases and
+splits. On the complement $V\ge4\sin^2(\pi/d)$. On $\{\abs j\le d-1\}$ there remains at least the energy of a path
+with $2d-1$ vertices, whose eigenvalues on even vectors are $4\sin^2(\pi k/(2(2d-1)))$ with $k=0,2,4,\dots$. The third
+one is $4\sin^2(2\pi/(2d-1))>4\sin^2(\pi/d)$. This proves the claim.
+
+One of the two eigenvalues belongs to $g$. The second one belongs to $F=-1$: let
+$p=y^2-1$ and $u=\mathcal S(p\varphi)$. As $4\pi p\,\varphi$ is a second Hermite function, $Fu=-u$. Hence
+$\langle u,G_Nu\rangle=\norm{Du}^2+\norm{DFu}^2=2\norm{Du}^2$, and $\norm{Du}\le h\sup_a\norm{\mathcal S(p\varphi)'(\cdot+a)}$. Here
+$(p\varphi)'=\sqrt\pi\,(2p'-yp)\varphi=\sqrt\pi\,(5y-y^3)\varphi$. For a standard normal variable $Y$ we have
+$\EE(5Y-Y^3)^2=10$ and $\EE(Y^2-1)^2=2$. By Lemma~\ref{lem:sample} below,
+$d^2\langle u,G_Nu\rangle/\norm u^2\le10\pi(1+10^{-39})<31.42$, while $4d^2\sin^2(\pi/d)$ increases with $d$ and is larger
+than $39.18$ for $d=21$. So $F=1$ contains only the eigenvalue of $g$ below $4\sin^2(\pi/d)$.
+\end{proof}
+
+\begin{lemma}\label{lem:sample}
+Let $p$ be a real polynomial of degree at most $10$ whose coefficients have absolute sum at most $10^8$, and let
+$a,\lambda\in\RR$. For $f(x)=e^{i\lambda x}(p\varphi)(x+a)$, where $p$ is evaluated at $y=2\sqrt\pi(x+a)$,
+\[
+ \Bigl\lvert h\norm{\mathcal Sf}^2-\tfrac1{\sqrt2}\EE\,p(Y)^2\Bigr\rvert\le10^{-50}\qquad(d\ge21).
+\]
+\end{lemma}
+\begin{proof}
+Expanding the square and unfolding one sum gives
+$\norm{\mathcal Sf}^2=\sum_{r\in\ZZ}\sum_{j\in\ZZ}f(jh)\overline{f(jh+rd)}$. Poisson summation in $j$ turns
+$h\norm{\mathcal Sf}^2$ into $\sum_{r,k\in\ZZ}I_{r,k}$,
+$I_{r,k}=\int f(x)\overline{f(x+rd)}e^{-2\pi ikdx}\,dx$. The shift $a$ and the modulation $\lambda$ change
+$I_{r,k}$ only by a factor of modulus $1$, and this factor is $1$ for $r=k=0$. We have
+$\varphi(x)\varphi(x+rd)=e^{-\pi r^2d^2/2}e^{-2\pi(x+rd/2)^2}$. Completing the square and moving the line of integration by
+$-ikd/2$ gives
+\[
+ \abs{I_{r,k}}\le\frac{e^{-\pi d^2(r^2+k^2)/2}}{\sqrt2}\;
+ \EE\,\bigabs{p(Y-\sqrt\pi d(r+ik))\,p(Y+\sqrt\pi d(r-ik))} ,
+\]
+and $I_{0,0}=\EE p(Y)^2/\sqrt2$. Let $n=\max(\abs r,\abs k)\ge1$. The two shifts have modulus at most $3dn$, and
+$\abs{p(\zeta)}\le10^8\max(1,\abs\zeta)^{10}$. Therefore the expectation is at most
+$10^{16}\,2^{20}(1+19!!+(3dn)^{20})$, where $\EE Y^{20}=19!!=654729075$. There are $8n$ pairs with the same $n$. The sum over $n\ge1$
+is at most twice its first term, which decreases for $d\ge21$, and for $d=21$ twice the first term is below~$10^{-50}$.
+\end{proof}
+
+\paragraph{The quasi-mode.} Let
+\[
+ Q=\tfrac1{96}(y^4-6y^2+3),\qquad w=\mathcal S\bigl[(1+b^2Q)\varphi\bigr],\qquad \Lambda=2b^2-\tfrac12b^4 .
+\]
+In terms of $x$ we have $b^2Q=T\,q$ with the polynomial $q$ of Lemma~\ref{lem:K}. The function $Q\varphi$ is a
+fourth Hermite function, so $Fw=w$. As $Q\ge-\frac1{16}$, also $w>0$.
+
+\needspace{14\baselineskip}
+\begin{lemma}\label{lem:res}
+$\norm{(G_N-\Lambda)w}\le18.6234\,\sqrt d\,h^6$.
+\end{lemma}
+\begin{proof}
+Translation by $\pm h$ acts on $p(y)\varphi$ as $\exp(\pm bL)$ with $Lp=2p'-yp$, and at $x=j/d+kd$ we have
+$2\cos(2\pi j/N)=2\cos(by)$. Hence $G_N\mathcal S[p\varphi]$ has the expansion
+$\sum_{k\ge1}b^{2k}\mathcal S[B_k(p)\varphi]$, where
+\[
+ B_k(p)=-\frac2{(2k)!}\bigl((-1)^ky^{2k}p+L^{2k}p\bigr).
+\]
+One finds $B_1(1)=2$ and $B_2(1)+B_1(Q)=2Q-\frac12$, so the terms of orders $b^2$ and $b^4$ in $(G_N-\Lambda)w$ vanish. The
+term of order $b^6$ is $\mathcal S[R\varphi]$ with
+\[
+ R=B_3(1)+B_2(Q)+\tfrac12Q=\tfrac1{576}\bigl(-297+852y^2-282y^4+28y^6-y^8\bigr).
+\]
+We stop the expansion of the part $1$ at $b^6$ and of the part $b^2Q$ at $b^4$ in the inner operator, and write the
+remainders as integrals. The remainder of $e^{bL}+e^{-bL}$ is an average of translates of
+$2\frac{b^{2k}}{(2k)!}(L^{2k}p)\varphi$. The remainder of $2\cos(by)$ is an average of products of
+$2\frac{b^{2k}}{(2k)!}y^{2k}p\varphi$ with $\cos(\lambda y)$, that is, with two modulations. Lemma~\ref{lem:sample} covers both
+cases. With $\norm{p}_*=(\EE p(Y)^2/\sqrt2+10^{-50})^{1/2}$ we get
+\[
+ \frac{\norm{(G_N-\Lambda)w}}{\sqrt d\,h^6}\le\pi^3\norm R_*+\frac{\pi^4}{d^2}\Bigl[
+ \frac2{8!}\bigl(\norm{y^8}_*+\norm{L^8(1)}_*\bigr)+\frac2{6!}\bigl(\norm{y^6Q}_*+\norm{L^6(Q)}_*\bigr)\Bigr],
+\]
+and the right side is at most $18.6234$ for $d\ge21$.
+\end{proof}
+
+\begin{proposition}\label{prop:B}
+Let $d\ge21$ be odd. Then $Z_dg$ has no zero, and the angle between $W(m,n)$ and $U(m,n)$ is at most
+$0.3968\,T$ for all $m,n$. Moreover, if $P,Q$ are odd and $P^2+Q^2\le26$, then
+\begin{equation}\label{eq:near}
+ \widetilde W(P,Q)=\frac{P+iQ}{\abs{P+iQ}}\,e^{iT\eta(P,Q)},\qquad\abs{\eta(P,Q)}\le\tfrac12,\qquad \eta(P,Q)=0\text{ if }\abs P=\abs Q .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write $w=\alpha g+v$ with $v\perp g$. Then $\alpha>0$, since $w$ and $g$ are positive, and $Fv=v$. As
+$\Lambda\le2\pi h^2$, Lemma~\ref{lem:gap} gives $\norm v\le\norm{(G_N-\Lambda)w}/(4\sin^2(\pi/d)-2\pi h^2)\le\sqrt d\,h^4\,18.6234/\gamma$
+with $\gamma=4d^2\sin^2(\pi/d)-2\pi\ge32.90$. By the Cauchy--Schwarz inequality
+$\abs{Z_dv}\le\sqrt d\,\norm v\le h^3\,18.6234/\gamma$. By Lemma~\ref{lem:K}, $Z_dw=F_0(1+TK)$, and so
+\[
+ \alpha Z_dg=F_0\,(1+TK-\eps),\qquad \abs\eps\le\kappa T,\quad\kappa=\frac{18.6234}{32.90\cdot2.01}<0.2817 .
+\]
+The factor in brackets has positive real part, so $Z_dg\ne0$, with argument of absolute value at~most
+\[
+ T\,\frac{0.10+\kappa}{1-(0.50+\kappa)/441}<0.3968\,T .
+\]
+By Lemma~\ref{lem:S}, $\widetilde U=\frac z{\abs z}\cdot\frac{\Delta(z^4)}{\abs{\Delta(z^4)}}$. If $P^2+Q^2\le26$, then
+$u=\abs z^2\le\frac{13}2T$ and $\abs{\Delta(z^4)-1}\le0.789\,u^2$ by Lemma~\ref{lem:num}, so the argument of $\Delta(z^4)$ is at most
+$0.79\,(\frac{13}2)^2T^2<0.08\,T$. This gives $\abs\eta\le\frac12$. If $\abs P=\abs Q$, then the point is fixed by a reflection that preserves
+$W$. In the symmetric gauge this says that $\widetilde W(P,Q)$ is $\pm(P+iQ)/\abs{P+iQ}$, and the sign is $+$ because
+$\eta T$ is small.
+\end{proof}
+
+Unit numbers with angle at most $0.3968\,T$ have distance at most $0.3968\,T$, so Theorem~B holds for $d\ge21$. The
+Gaussian sum in Theorem~B at $(q,r)$ is $F_0(r/d,-q/d)$, in agreement with $X(m,n)=d(Z_Nf)(-n,m)$.
+
+\section{Theorems A and C for \texorpdfstring{$d\ge21$}{d >= 21}}\label{sec:AC}
+
+Let $V(P,Q)=(P+iQ)/\abs{P+iQ}$ and let $d\ge21$ be odd. The point $(q,r)=(\frac{d-1}2,\frac{d+3}2)$ of Theorem~A is
+$(m,n)=(\frac{d+3}2,\frac{d+1}2)$ modulo $d$, that is, $(P,Q)=(3,1)$.
+
+\begin{proof}[Proof of Theorem A for $d\ge21$]
+The neighbours of $(3,1)$ are $(5,1)$, $(1,1)$, $(3,3)$, $(3,-1)$. By \eqref{eq:hor}, \eqref{eq:ver} and
+\eqref{eq:near} the corresponding terms of $\tau_W$ are $\sin(\alpha_j+\delta_j)$, where $\alpha_j$ is the angle from
+$V(3,1)$ to $V$ at the neighbour, and $\abs{\delta_j}\le T(\pi c_j+\abs{\eta(3,1)}+\abs{\eta_j})$ with
+$c_j=\frac12,\frac12,\frac32,\frac32$. The sum of the $\sin\alpha_j$~is
+\[
+ -\frac1{\sqrt{65}}+\frac1{\sqrt5}+\frac1{\sqrt5}-\frac35=\tau_* ,
+\]
+and the sum of the bounds for $\abs{\delta_j}$ is $(4\pi+3)T$. So
+$\tau_W\ge\tau_*-(4\pi+3)/441>0.135$. The derivative in Theorem~A is $-2\tau_W<-\frac14$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem C for $d\ge21$]
+Let $e^{i\omega}=\frac{(51+i)^2}{51^2+1}$. Multiply $W$ by $e^{i\omega}$ at the four points
+$(3,1),(-1,3),(-3,-1),(1,-3)$ and by $e^{-i\omega}$ at $(1,3),(-3,1),(-1,-3),(3,-1)$. This changes the terms of
+$28$ edges. If an edge goes from $x$ to $x'$, let $\alpha$ be the angle from $V(x)$ to $V(x')$, let $\pi Tc$ with
+$c=\frac Q2$ or $c=-\frac P2$ be the exponent in \eqref{eq:hor} or \eqref{eq:ver}, and let $e^{i\psi}$ be the
+quotient of the two factors. The energy decreases by the sum over the $28$ edges of
+\[
+ 2\Re\bigl(e^{i\delta}\nu\bigr),\qquad \nu=e^{i\alpha}(e^{i\psi}-1),\qquad \delta=T(\pi c+\eta(x')-\eta(x)).
+\]
+We have $2\Re(e^{i\delta}\nu)\ge2\Re\nu-2\delta\Im\nu-\delta^2\abs\nu$. Exact evaluation gives
+$\sum2\Re\nu>0.053288$. The sums of the error terms, with $\abs\eta\le\frac12$ and with the signs of the numbers
+$c\,\Im\nu$ taken into account, are smaller than $0.0046$ for $T\le1/441$. The energy decreases by more than
+$0.0487>\frac1{25}$.
+\end{proof}
+
+\section{Dimensions 1, 3 and 5 to 19}\label{sec:small}
+
+\paragraph{Enclosure of $g$.} Let $M=(N-1)/2$. For even vectors, the equation $G_Ng=\mu g$ is a recursion for the
+ratios $r_j=g(j)/g(j-1)$. With $\kappa_j=4-2\cos(2\pi j/N)$,
+\[
+ r_M=\frac1{\kappa_M-1-\mu},\qquad r_j=\frac1{\kappa_j-\mu-r_{j+1}}\quad(1\le j<M),\qquad 2-\mu=2r_1 .
+\]
+As long as all denominators are positive, each $r_j$ increases with $\mu$, and $2-\mu-2r_1$ decreases. A zero yields a
+positive eigenvector, which is the ground state. We compute rational numbers $\mu_-<\mu_+$ with
+$\mu_+-\mu_-<2^{-148}$ at which $2-\mu-2r_1$ has opposite signs and all denominators are positive, and then enclosures
+of all $g(j)$, of $Z_dg$, of $W$, and of all energies and torques.
+
+\begin{proposition}\label{prop:three}
+For $d=1$ and $d=3$ the array $Z_dg$ has no zero, and $f_d$ minimizes $E_N$ among admissible windows. For $d=3$ the minimizer is
+unique up to a constant phase, with $\mbox{$A_3(f_3)=a_3=7.57573264609\ldots$}$
+\end{proposition}
+\begin{proof}
+For $d=1$ we have $Z_1g=g(0)>0$ and $E_1=0$. Let $d=3$. All nine points satisfy the condition in
+\eqref{eq:axes}, so all torques of $W$ vanish. Write \eqref{eq:energy} as $A_3(X)=4\cdot9-X^*HX$ with a Hermitian matrix $H$ of phases, and
+let $\beta_x=\Re(\overline{W(x)}(HW)(x))$ and $B=\operatorname{diag}(\beta)-H$. Vanishing torque means that
+$\overline{W(x)}(HW)(x)$ is real, so $BW=0$. For every unit array $X$,
+\[
+ A_3(X)-A_3(W)=\sum_x\beta_x-X^*HX=X^*BX .
+\]
+Elimination on the principal $8\times8$ minor that omits one point gives eight pivots larger than $0.35$. So this
+minor is positive definite. As $B$ also has the kernel vector $W$, it is positive semidefinite with
+a kernel of dimension one.
+\end{proof}
+
+\paragraph{The dimensions $5,7,\dots,19$.} For each $d$ the enclosures show that $Z_dg$ has no zero, that
+$d^2\abs{W-U}\le0.0188$, and that $\tau_W>\frac18$ at $(P,Q)=(3,1)$. For Theorem C the file
+\code{data/windows\_d5\_19.json} contains a unit array with entries $(a+ib)^2/(a^2+b^2)$ with integers $a,b$. Its energy is a
+finite sum that is enclosed directly from \eqref{eq:energy}. Table~\ref{tab:small} gives the results. The arrays
+come from a numerical minimization, and only the stated inequalities are used.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{rcccc}
+\hline
+$d$ & $A_d(f_d)$ & $A_d(f_d)-a_d\ge$ & $\tau_W(3,1)\ge$ & $d^2\max\abs{W-U}\le$\\ \hline
+ 5 & 10.405708 & 0.040073 & 0.152935 & 0.017703\\
+ 7 & 12.380993 & 0.052357 & 0.162961 & 0.013922\\
+ 9 & 13.891948 & 0.056794 & 0.166237 & 0.015835\\
+11 & 15.113909 & 0.058911 & 0.167730 & 0.018770\\
+13 & 16.139077 & 0.060092 & 0.168536 & 0.018359\\
+15 & 17.021742 & 0.060818 & 0.169022 & 0.018072\\
+17 & 17.796514 & 0.061296 & 0.169338 & 0.018448\\
+19 & 18.486795 & 0.061627 & 0.169556 & 0.018752\\ \hline
+\end{tabular}
+\caption{The dimensions $5\le d\le19$. The second column is truncated, the others are rounded in the safe
+direction.}\label{tab:small}
+\end{table}
+
+This completes the proofs of Theorems A, B and C.
+
+\section{Theorem D}\label{sec:D}
+
+Let $n\ge1$, and let $v$ be a function with values of modulus one on the odd pairs $(P,Q)$ with
+$\abs P,\abs Q\le2n-1$. Put $v=V$ at all other odd pairs. Define
+\begin{equation}\label{eq:gain}
+ \mathcal D(v)=\sum\bigl(\abs{V(x')-V(x)}^2-\abs{v(x')-v(x)}^2\bigr),
+\end{equation}
+where the sum runs over the finitely many pairs of neighbours $x,x'$ (distance $2$ in one coordinate) that meet the
+square.
+
+\begin{proposition}\label{prop:patch}
+$\displaystyle\liminf_{d\to\infty,\ d\ \mathrm{odd}}(A_d(f_d)-a_d)\ge\mathcal D(v)$.
+\end{proposition}
+\begin{proof}
+For $d>2n+2$ replace $\widetilde W$ by $v$ on the square. The result is a unit array, hence it belongs to an admissible window, and
+its energy is at least $a_d$. Terms of edges that do not meet the square cancel in the difference. At a fixed point $(P,Q)$ we have
+$\widetilde W(P,Q)\to V(P,Q)$ by Lemma~\ref{lem:S} and Proposition~\ref{prop:B}, and the exponents in \eqref{eq:hor} and \eqref{eq:ver} tend to zero. So the difference
+of the energies tends to $\mathcal D(v)$.
+\end{proof}
+
+\paragraph{The patch.} We take $n=192$, that is $\abs P,\abs Q\le383$, with $147456$ points and $295680$ edges. The function $v$
+has the symmetries of $V$ under the reflections of the square. For $P=2i+1$, $Q=2k+1$ and $0\le k<i\le191$ its
+values are
+\begin{equation}\label{eq:cayley}
+ v(P,Q)=\frac{(2^{32}+ie_{i,k})^2}{2^{64}+e_{i,k}^2}\quad(\text{here }i^2=-1\text{ in the numerator}),
+ \qquad 0<e_{i,k}<2^{31},
+\end{equation}
+with $18336$ integers $e_{i,k}$ in \code{data/patch383\_octant.txt}, and $v=V$ on the diagonals. The integers were
+found by relaxing the equation of zero torque and rounding; only the following inequality matters. Each term of
+\eqref{eq:gain} is $2-2\cos$ with $\cos=M/\sqrt{M_1M_2}$ and integers $M,M_1,M_2$. Exact integer square roots at the scale
+$10^{40}$ give
+\[
+ \mathcal D(v)\ge0.06291980672475585 .
+\]
+This proves Theorem~D. \qed
+
+\section{Formal proof and verification program}\label{sec:lean}
+
+\subsection{Lean}
+The directory \code{lean} contains a Lean~4 project that depends on the library \code{BLTAudit} of
+Park~\cite{PL1}, licensed CC0~1.0, at the fixed commit
+\begin{center}\small
+\code{c89bc3c62cc67e590500236703ad9074b38275ea}
+\end{center}
+and on Mathlib~\cite{Ma} v4.36.0. The library is downloaded by the build tool and is not part of this archive. The definitions of $E_N$ (\code{energy}), $A_d$ (\code{scaledEnergy}),
+admissible windows (\code{Admissible}), $Z_N$ (\code{zak}), $g_{0,d}$ (\code{groundC}), $f_d$ (\code{hermiteCand}) and $a_d$ (\code{aMin}, an infimum)
+are those of the library.
+
+\begin{theorem}[formalized]\label{thm:lean}
+There is a number $D$ such that for every odd $d\ge D$:
+\begin{enumerate}
+\item[(1)] there is a smooth curve of admissible windows through $f_d$ along which $A_d$ has derivative at most $-\frac13$ at $f_d$;
+in particular $f_d$ is not a critical point and not a local minimum of $A_d$ on the admissible windows;
+\item[(2)] $a_d+0.0629198067247\le A_d(f_d)$.
+\end{enumerate}
+Consequently Theorem~D holds, and the statement ``for every odd $d$ and every admissible $f$, $E_N(f_d)\le E_N(f)$'' is
+false.
+\end{theorem}
+
+The final theorems have the names
+\begin{center}\small
+\code{hermiteCand\_not\_critical},\quad \code{hermiteCand\_not\_isLocalMinOn},\\
+\code{gap\_eventually},\quad \code{liminf\_gap},\quad \code{minimality\_clause\_false}.
+\end{center}
+The number $D$ is not explicit, because the constants of the library are not. The first of these theorems is the statement
+\[
+ \exists D,\ \forall d,\ D\le d\to\mathrm{Odd}\,d\to\neg\,\mathrm{IsCriticalWindow}\,(\mathrm{hermiteCand}\,d).
+\]
+Table~\ref{tab:lean} shows which steps come from the library.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{5.2cm}@{}}
+\hline
+step & library \code{BLTAudit} & this project\\ \hline
+spectral gap and quasi-mode & \code{osc\_gap}, \code{ground\_approx\_uncond}, \code{zak\_approx} & not needed again\\
+phase of $Z_Ng_{0,d}$ near the zero & \code{pointwisePhaseHyp\_uncond}, \code{gaussPhase\_near\_zero\_neg\_I}, \code{nonvanish\_uncond} & \code{core\_limit}: distance $C/d$ to $V$ on a fixed box\\
+energy in Zak coordinates & \code{scaledEnergy\_zakInv}, \code{zakInv\_admissible} & \code{window\_sum}, \code{site\_term\_close}\\
+derivative at one entry & none & \code{exists\_descent\_curve}\\
+finite patch & none & \code{gap\_ge\_patchGain}, \code{sum\_edge\_eq\_octant}\\
+value of $\mathcal D(v)$ & none & \code{patch\_numbers}, \code{patchGain\_patch}\\ \hline
+\end{tabular}
+\caption{Origin of the steps of the formal proof.}\label{tab:lean}
+\end{table}
+
+The inequality $\mathcal D(v)\ge0.06291980672475$ is one comparison of natural numbers, evaluated by the Lean
+kernel (\code{decide +kernel}); compiled evaluation (\code{native\_decide}) is not used. The final theorems use the three standard axioms
+\code{propext}, \code{Classical.choice}, \code{Quot.sound}, and no proof contains \code{sorry}. The compiled files were
+rechecked with \code{leanchecker}. The five final theorems and the two theorems named below were also exported with all their
+dependencies, including those from Mathlib, and accepted by the independent checker \code{nanoda}.
+
+Not formalized are the explicit range $d\ge5$ in Theorems A and C, the constants in Theorem~B, and the case $d=3$ of
+Proposition~\ref{prop:three}. The case $d=1$ of the minimality statement is the theorem \code{minimality\_clause\_one}. The
+theorem \code{nonvanishing\_clause\_eventually} restates the result of the library that $Z_Ng_{0,d}$ has no zero for large odd~$d$.
+
+\subsection{The program}
+The file \code{verify.py} recomputes all numerical statements of Sections \ref{sec:gauss}--\ref{sec:D}. It uses only the Python
+standard library, integers and fractions. Real numbers are enclosed in intervals with end points in
+$2^{-224}\ZZ$ and outward rounding. There is no floating-point number and no floating-point division in the program, which it checks on its own source text.
+It runs in a few seconds. The option \code{\dash force-fail} damages one datum in each of the
+eight layers of the program, and the run is successful only if every damaged layer is rejected; it then ends with
+exit code $1$. The program also checks that the table \eqref{eq:cayley} agrees with the table in the Lean source.
+
+\section{Open questions}\label{sec:open}
+
+The following questions are open; no result of this paper depends on them.
+\begin{enumerate}
+\item Whether $A_d(f_d)-a_d$ is bounded, whether it converges, and the value of its limit. The exact value of
+$a_d$ is open for every odd $d\ge5$.
+\item The rate at which the largest gain of a patch on the square $\abs P,\abs Q\le2n-1$ approaches its supremum
+over $n$, and an asymptotic expansion of a balanced phase function far from the centre, including whether
+its remainder term has order $r^{-4}$ at distance $r$.
+\item Whether a window close to $f_d$ is trapped near a local minimum of $A_d$, and whether the arrays used for
+Table~\ref{tab:small} are close to minimizers.
+\item A formal proof with the explicit range $d\ge5$.
+\end{enumerate}
+
+\section*{AI-Assistance Disclosure}
+Large language models (Claude Opus, Gemini, and GPT/Codex) were used in proof search, \mbox{exact-integer} verification,
+Lean~4 formalization, and drafting. I directed the research, set the verification standards, reviewed all results,
+and take full responsibility for the content.
+
+\needspace{12\baselineskip}
+\begin{thebibliography}{9}
+\bibitem{LS} M.~Lammers and S.~Stampe, \emph{The finite Balian--Low conjecture}, Proceedings of the 11th
+International Conference on Sampling Theory and Applications (SampTA 2015), IEEE, 2015, pp.~139--143.
+doi:10.1109/SAMPTA.2015.7148867. Conjecture V.2 is quoted here from \cite[p.~2]{P}.
+\bibitem{Ma} The mathlib Community, \emph{The Lean mathematical library}, Proceedings of the 9th ACM SIGPLAN
+International Conference on Certified Programs and Proofs (CPP 2020), 2020, pp.~367--381.
+doi:10.1145/3372885.3373824.
+\bibitem{NO} S.~Nitzan and J.-F.~Olsen, \emph{Balian--Low type theorems in finite dimensions}, Math. Ann. \textbf{373}
+(2019), 643--677. doi:10.1007/s00208-018-1719-3.
+\bibitem{P} J.~Park, \emph{Relative asymptotic optimality of finite Hermite Gabor windows},
+arXiv:2612.12331v1, 2026.
+\bibitem{PL1} J.~Park, \emph{balian-low-palomar}, Lean~4 library, CC0 1.0, 2026, commit
+\\ \code{c89bc3c62cc67e590500236703ad9074b38275ea}.
+\\ \url{https://github.com/JosiahPark/balian-low-palomar}
+\bibitem{PL2} J.~Park, \emph{Finite Balian--Low: Lean formalization}, Lean~4 library, CC0 1.0, commit \code{0d0f127}, 2026.
+\\ \url{https://github.com/JosiahPark/balian-low-asymptotics-hermitian-optimality}
+\bibitem{ZC} X.~Zhang and Z.~Cui, \emph{The photon cost just above one critical cell}, GitHub repository, commit
+\code{254c951}, 2026.\\ \url{https://github.com/DelicateNorman/pc-90240-critical}
+\end{thebibliography}
+
+\end{document}
