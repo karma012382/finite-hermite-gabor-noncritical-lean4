@@ -159,6 +159,8 @@ Repository: https://github.com/karma012382/finite-hermite-gabor-noncritical-lean
 
 MIT License, see `LICENSE`. The Lean library of Park is used under CC0 1.0 and keeps its own license.
 
+If you build on these results, please cite this release and let us know: https://thebenchmarque.com/karma-research#krForm
+
 ## AI-Assistance Disclosure
 
 Large language models (Claude Opus, Gemini, and GPT/Codex) were used in proof search, exact-integer verification, Lean 4 formalization, and drafting. I directed the research, set the verification standards, reviewed all results, and take full responsibility for the content.
