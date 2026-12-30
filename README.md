@@ -145,6 +145,7 @@ To rebuild the PDF, run `pdflatex MANUSCRIPT.tex` three times.
 ## References
 
 - M. Lammers and S. Stampe, *The finite Balian–Low conjecture*, SampTA 2015, IEEE, pp. 139–143. [doi:10.1109/SAMPTA.2015.7148867](https://doi.org/10.1109/SAMPTA.2015.7148867)
+- A. Nigam, *Optimal Finite Gabor Windows and the Additive Gap of the Hermite Construction*, [GitHub release v1.0.0](https://github.com/AbhinavNigam123/finite-gabor-windows/releases/tag/v1.0.0), December 27, 2026.
 - S. Nitzan and J.-F. Olsen, *Balian–Low type theorems in finite dimensions*, Math. Ann. 373 (2019), 643–677. [doi:10.1007/s00208-018-1719-3](https://doi.org/10.1007/s00208-018-1719-3)
 - J. Park, *Relative asymptotic optimality of finite Hermite Gabor windows*, [arXiv:2612.12331v1](https://arxiv.org/abs/2612.12331v1), 2026.
 - J. Park, Lean 4 libraries [balian-low-palomar](https://github.com/JosiahPark/balian-low-palomar) (used here) and [balian-low-asymptotics-hermitian-optimality](https://github.com/JosiahPark/balian-low-asymptotics-hermitian-optimality), CC0 1.0, 2026.
