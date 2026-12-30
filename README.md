@@ -2,7 +2,7 @@
 
 **Conjecture V.2 of Lammers and Stampe, in the form quoted by Park (arXiv:2612.12331, p. 2), has two clauses for odd d: the nonvanishing clause is true for every odd d, and the minimality clause is true for d = 1 and d = 3 and false for every odd d ≥ 5.**
 
-Version 1.0.0, 2026-12-29.
+Version 1.0.1, 2026-12-30.
 
 ## Statement
 
@@ -23,11 +23,11 @@ The conjecture says that for odd d the finite Zak transform of g_{0,d} has no ze
 | f_d is not critical and not a local minimum | Theorem A, every odd d ≥ 5 | **formalized for all sufficiently large odd d** | constants for d ≥ 21; interval enclosures for d = 5, …, 19 |
 | the minimality clause is false | Theorem 1.1, every odd d ≥ 5 | **formalized** as the negation of the statement for all odd d | as above |
 | lim inf ≥ 0.0629198067247 | Theorem D | **formalized**, also as A_d(f_d) − a_d ≥ 0.0629198067247 for all sufficiently large odd d | exact sum over 295680 edges |
-| nonvanishing, distance 0.3968/d^2 | Theorem B, every odd d ≥ 5 | nonvanishing for large odd d is a theorem of Park's library; the constant is not formalized | constants for d ≥ 21; interval enclosures for d = 5, …, 19 |
-| A_d(f_d) − a_d ≥ 1/25 | Theorem C, every odd d ≥ 5 | not formalized for the explicit range | constants for d ≥ 21; explicit windows for d = 5, …, 19 |
-| d = 1 and d = 3 | Proposition 6.1 | d = 1 formalized, d = 3 not | positive definiteness for d = 3 |
+| nonvanishing, distance 0.3968/d^2 | Theorem B, every odd d ≥ 5 | nonvanishing for large odd d (Park's library) | constants for d ≥ 21; interval enclosures for d = 5, …, 19 |
+| A_d(f_d) − a_d ≥ 1/25 | Theorem C, every odd d ≥ 5 | — | constants for d ≥ 21; explicit windows for d = 5, …, 19 |
+| d = 1 and d = 3 | Proposition 6.1 | d = 1 formalized | positive definiteness for d = 3 |
 
-"Sufficiently large" in the Lean statements means that a threshold exists; its value is not explicit, because the constants of the library are not. The explicit range d ≥ 5 rests on the written proof and on `verify.py`.
+"Sufficiently large" in the Lean statements means that a threshold exists; its value is not explicit, because the constants of the library are not. The explicit range d ≥ 5, the constant 0.3968, and the case d = 3 rest on the written proof and on `verify.py`.
 
 ## Relation to earlier work
 
@@ -103,7 +103,7 @@ for m in CoreLimit Window PatchGain Noncritical Symmetry PatchEval PatchData Pat
 done
 ```
 
-A check with the independent type checker `nanoda`, which permits exactly the three standard axioms (the export has about 430 MB):
+A check with the type checker `nanoda`, which permits exactly the three standard axioms (the export has about 430 MB):
 
 ```
 lake env leanexport FiniteHermiteGabor -- FHG.hermiteCand_not_critical FHG.hermiteCand_not_isLocalMinOn FHG.gap_eventually FHG.liminf_gap FHG.minimality_clause_false FHG.minimality_clause_one FHG.nonvanishing_clause_eventually > export.txt

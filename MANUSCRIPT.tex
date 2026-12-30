@@ -47,7 +47,7 @@
 
 \title{The finite Hermite window does not minimize the\\ finite Balian--Low energy in odd dimension $d\ge 5$}
 \author{Kangsu Kim\\ \karma\ Research\\ ORCID 0009-0003-3133-8151\\ \texttt{KARMA082@proton.me}}
-\date{2026-12-29}
+\date{Version 1.0.1, 2026-12-30}
 
 \begin{document}
 \maketitle
@@ -62,7 +62,7 @@ For every odd $d\ge5$ the window $f_d$ is not even a critical point of $E_N$ on 
 its scaled energy $A_d=d^2E_N$ exceeds the minimum $a_d$ by at least $1/25$. The phases of the Zak transform of
 $g_{0,d}$ differ from those of the Gaussian Zak transform by at most $0.3968/d^2$. An explicit rational change of
 the phases at $147456$ points gives $\liminf(A_d(f_d)-a_d)\ge 0.0629198067247$ as $d\to\infty$ through the odd
-integers. This does not contradict the theorem of Park that $A_d(f_d)/a_d\to1$, since $a_d$ grows like
+integers. This is compatible with the theorem of Park that $A_d(f_d)/a_d\to1$, since $a_d$ grows like
 $2\pi\log d$. The statements for all sufficiently large odd $d$, namely that $f_d$ is not critical and not a local
 minimum, the bound $0.0629198067247$ for the gap, and the failure of the minimality statement, are proved in
 Lean~4 on top of Park's public Lean library. The statements with the explicit range $d\ge5$ are proved by
@@ -146,8 +146,7 @@ Park~\cite{P} proves that $f_d$ is well defined for every sufficiently large odd
 $A_d(f_d)=2\pi\log d+O(1)$, and that $2\pi\log d-7\pi\log\log d-C\le a_d\le2\pi\log d+C$. Hence $A_d(f_d)/a_d\to1$.
 The paper states: ``The result does not assert exact or local optimality in a fixed dimension'' (p.~1), and
 ``No explicit starting dimension is supplied'' (p.~2). It also points out that a fixed positive improvement
-in $A_d$ is compatible with a quotient tending to one. Table~\ref{tab:park} compares the statements. There is
-no conflict: we show that such an improvement exists for every odd $d\ge5$.
+in $A_d$ is compatible with a quotient tending to one. Table~\ref{tab:park} compares the statements. We show that such an improvement exists for every odd $d\ge5$.
 
 \begin{table}[ht]
 \centering\small
@@ -168,8 +167,7 @@ Lean~4 & public library \cite{PL1,PL2} proving Theorem~1.1 of \cite{P} & Theorem
 Nitzan and Olsen~\cite{NO} proved that the minimal scaled energy has the order of magnitude $\log d$.
 The repository of Zhang and Cui~\cite{ZC} (December 2026) cites Theorems 1.1 and 4.1 of \cite{P} and adapts the winding argument to
 a different problem: probe states for lattices of phase-space displacements on the real line whose cell area is slightly
-above the critical area. It contains no statement about the windows $f_d$ for finite odd $d$ or about
-Conjecture V.2.
+above the critical area.
 
 \subsection{Method}
 In Zak coordinates $A_d$ is the energy of a discrete vortex on a twisted $d\times d$ torus. We compare
@@ -599,10 +597,10 @@ The inequality $\mathcal D(v)\ge0.06291980672475$ is one comparison of natural n
 kernel (\code{decide +kernel}); compiled evaluation (\code{native\_decide}) is not used. The final theorems use the three standard axioms
 \code{propext}, \code{Classical.choice}, \code{Quot.sound}, and no proof contains \code{sorry}. The compiled files were
 rechecked with \code{leanchecker}. The five final theorems and the two theorems named below were also exported with all their
-dependencies, including those from Mathlib, and accepted by the independent checker \code{nanoda}.
+dependencies, including those from Mathlib, and accepted by the checker \code{nanoda}.
 
-Not formalized are the explicit range $d\ge5$ in Theorems A and C, the constants in Theorem~B, and the case $d=3$ of
-Proposition~\ref{prop:three}. The case $d=1$ of the minimality statement is the theorem \code{minimality\_clause\_one}. The
+The explicit range $d\ge5$ in Theorems A and C, the constants in Theorem~B, and the case $d=3$ of
+Proposition~\ref{prop:three} are proved by hand with constants recomputed by \code{verify.py}. The case $d=1$ of the minimality statement is the theorem \code{minimality\_clause\_one}. The
 theorem \code{nonvanishing\_clause\_eventually} restates the result of the library that $Z_Ng_{0,d}$ has no zero for large odd~$d$.
 
 \subsection{The program}
