@@ -38,9 +38,9 @@ The conjecture says that for odd d the finite Zak transform of g_{0,d} has no ze
 | A_d(f_d) − a_d | at most 7π log log d + O(1) | at least 1/25 for every odd d ≥ 5; lower limit at least 0.0629198067247 |
 | exact or local optimality of f_d | not asserted ("The result does not assert exact or local optimality in a fixed dimension", p. 1) | true for d = 1, 3; false for every odd d ≥ 5 |
 
-There is no conflict: a_d grows like 2π log d, so a bounded gap is compatible with a quotient tending to 1, as Park also points out.
+Since a_d grows like 2π log d, a bounded gap is compatible with a quotient tending to 1, as Park also points out.
 
-The repository [DelicateNorman/pc-90240-critical](https://github.com/DelicateNorman/pc-90240-critical) (December 2026) cites Theorems 1.1 and 4.1 of Park and treats a different problem, lattices on the real line near the critical cell area; it contains no statement about f_d for finite odd d or about Conjecture V.2.
+The repository [DelicateNorman/pc-90240-critical](https://github.com/DelicateNorman/pc-90240-critical) (December 2026) cites Theorems 1.1 and 4.1 of Park and treats a different problem, lattices on the real line near the critical cell area.
 
 ## The Lean 4 theorems
 
@@ -93,7 +93,7 @@ lake build                                           # compiles BLTAudit and thi
 lake env lean CheckAxioms.lean                       # prints the statements and their axioms
 ```
 
-The library compiles in about three minutes and the modules of this project in less than one minute on a computer with 12 cores; one process needs up to 8 GB of memory. The linter warnings that `lake build` shows come from the library.
+The library compiles in about three minutes and the modules of this project in less than one minute on a computer with 12 cores; one process needs up to 8 GB of memory.
 
 The modules can be replayed in the Lean kernel one at a time:
 
